@@ -1,0 +1,412 @@
+/* ==========================================================================
+   《千年暗线：当代学生隐形驱动力图鉴》
+   国风现代极简美学样式表（古籍宣纸 × 黑曜暗金 × 朱砂印泥）
+   同时内建独立网格/布局兜底样式，确保极端离线环境也能保持完整阅读与排版
+   ========================================================================== */
+
+:root {
+  --bg-stage: #110f0d;
+  --paper-base: #f4efe4;
+  --paper-warm: #ebe3d3;
+  --paper-card: #faf7f0;
+  --ink-primary: #1e1b18;
+  --ink-secondary: #5c544b;
+  --ink-muted: #8c8275;
+  --obsidian-bg: #1a1714;
+  --obsidian-elevated: #231f1b;
+  --gold-bright: #d8b573;
+  --gold-matte: #b48a46;
+  --gold-deep: #7a5c2a;
+  --cinnabar: #9e2a2b;
+  --cinnabar-soft: rgba(158, 42, 43, 0.08);
+  --border-paper: #d8cebc;
+  --border-gold: rgba(197, 155, 95, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-stage);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 古籍衬线宋体族 */
+.font-serif-cn {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "NSimSun", "SimSun", Georgia, serif;
+}
+
+/* 桌面端展示舞台背景（细微暗金方格与聚光） */
+.desktop-stage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--bg-stage);
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(180, 138, 70, 0.13) 0%, rgba(17, 15, 13, 0) 58%),
+    linear-gradient(rgba(197, 155, 95, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 155, 95, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* 手机端优先核心容器：最大宽度 430px 居中 */
+.mobile-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: var(--paper-base);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 253, 248, 0.65) 0%, transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(140, 130, 117, 0.03) 0px,
+      rgba(140, 130, 117, 0.03) 1px,
+      transparent 1px,
+      transparent 54px
+    );
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(197, 155, 95, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* 纸张微颗粒噪点覆层（纯 CSS + SVG filter 内联） */
+.paper-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  opacity: 0.22;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+/* 明清线装书四周双边修饰框 */
+.folio-frame {
+  border: 1px solid var(--border-paper);
+  position: relative;
+}
+
+.folio-frame::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(180, 138, 70, 0.18);
+  pointer-events: none;
+}
+
+/* 暗金黑曜石卷宗卡片 */
+.obsidian-card {
+  background: linear-gradient(155deg, #211d19 0%, #15120f 100%);
+  color: #efe7d8;
+  border: 1px solid rgba(197, 155, 95, 0.42);
+  box-shadow: 0 10px 26px rgba(17, 15, 13, 0.22);
+}
+
+/* 朱砂方章 */
+.cinnabar-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cinnabar);
+  border: 1px solid rgba(158, 42, 43, 0.55);
+  background-color: rgba(158, 42, 43, 0.06);
+  letter-spacing: 0.08em;
+}
+
+/* 暗金印记标签（高对比度实底黑曜暗金） */
+.gold-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  border: 1px solid rgba(216, 181, 115, 0.62);
+  background: linear-gradient(135deg, #2d2418 0%, #171410 100%);
+  letter-spacing: 0.06em;
+}
+
+/* 痛点诊断卡片悬浮与点击反馈 */
+.pain-card {
+  background-color: var(--paper-card);
+  border: 1px solid var(--border-paper);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pain-card:hover {
+  border-color: rgba(180, 138, 70, 0.58);
+  box-shadow: 0 6px 20px rgba(30, 27, 24, 0.07);
+}
+
+.pain-card:active {
+  transform: scale(0.985);
+}
+
+/* PRO 锁定卡片轻微暗金边框与底纹 */
+.pain-card.is-locked {
+  background: linear-gradient(180deg, #faf7f0 0%, #f1eadc 100%);
+  border-color: rgba(180, 138, 70, 0.42);
+}
+
+/* 隐藏横向滚动条但保持滑动 */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 时间轴垂直暗线 */
+.timeline-spine {
+  position: relative;
+}
+
+.timeline-spine::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 14px;
+  bottom: 24px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(180, 138, 70, 0.15) 0%,
+    rgba(180, 138, 70, 0.65) 15%,
+    rgba(180, 138, 70, 0.65) 85%,
+    rgba(180, 138, 70, 0.15) 100%
+  );
+}
+
+/* 详情抽屉进入动画 */
+.detail-drawer {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  background-color: var(--paper-base);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.detail-drawer.is-open {
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* 通用模态弹窗遮罩 */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  background-color: rgba(12, 10, 8, 0.86);
+  backdrop-filter: blur(2px);
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop .obsidian-card {
+  background-color: #1a1714;
+  background-image: linear-gradient(155deg, #231e19 0%, #15120f 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+/* 密码输入错误抖动动画 */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shakeX 0.36s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sealStamp {
+  0% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-seal {
+  animation: sealStamp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 朱砂“已缝合·得启示”物理盖章动效 */
+@keyframes sealStampDown {
+  0% {
+    transform: scale(1.85) rotate(-10deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.94) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+.cinnabar-ritual-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9e2a2b;
+  border: 1.5px solid #9e2a2b;
+  background-color: rgba(158, 42, 43, 0.09);
+  letter-spacing: 0.08em;
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 0 1px rgba(158, 42, 43, 0.18);
+}
+
+.cinnabar-ritual-seal.is-stamping {
+  animation: sealStampDown 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 金线缝合 SVG 路径绘制动画 */
+.gold-seam-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 0.85, 0.35, 1);
+}
+
+.stitch-ritual-card.is-stitched .gold-seam-path {
+  stroke-dashoffset: 0;
+}
+
+.gold-seam-nodes circle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.35s ease 0.45s, transform 0.35s ease 0.45s;
+  transform: scale(0.4);
+}
+
+.stitch-ritual-card.is-stitched .gold-seam-nodes circle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 执线缝合按钮微光 */
+.btn-stitch-gold {
+  background: linear-gradient(135deg, #241e18 0%, #171410 100%);
+  color: #e2be79;
+  border: 1px solid rgba(216, 181, 115, 0.65);
+  box-shadow: 0 8px 20px rgba(26, 23, 20, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-stitch-gold:hover {
+  border-color: #d8b573;
+  box-shadow: 0 10px 24px rgba(180, 138, 70, 0.25);
+}
+
+.btn-stitch-gold:active {
+  transform: scale(0.985);
+}
+
+/* ==========================================================================
+   离屏诊断卡片海报画布（专为 html2canvas 优化，全用安全平铺与经典边框）
+   尺寸：375 x 667 px，配合 scale: 2 导出 750 x 1334 px 高清竖版图片
+   ========================================================================== */
+.poster-offscreen-host {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 375px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.poster-canvas {
+  width: 375px;
+  min-height: 667px;
+  background-color: #161310;
+  color: #f4efe4;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  position: relative;
+}
+
+.poster-inner-frame {
+  border: 1px solid #8e6c37;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 623px;
+  background-color: #1a1612;
+}
+
+.poster-paper-box {
+  background-color: #f4efe4;
+  color: #1e1b18;
+  padding: 14px 14px 12px;
+  border-left: 3px solid #9e2a2b;
+}
+
+.poster-gold-divider {
+  height: 1px;
+  background-color: #5e4826;
+  margin: 12px 0;
+}
+
+.poster-advice-box {
+  background-color: #221d17;
+  border: 1px solid #6b522c;
+  padding: 12px 13px;
+}
+
+.poster-seal-stamp {
+  border: 1.5px solid #b83b3c;
+  color: #e26d6e;
+  padding: 2px 8px 7px;
+  line-height: 1.2;
+  font-size: 11px;
+  letter-spacing: 1px;
+  display: inline-block;
+  vertical-align: middle;
+}
